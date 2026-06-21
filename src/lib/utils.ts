@@ -20,21 +20,21 @@ export function readingTime(html: string) {
   return `${readingTimeMinutes} min read`;
 }
 
-export function dateRange(startDate: Date, endDate?: Date | string): string {
-  const startMonth = startDate.toLocaleString("default", { month: "short" });
-  const startYear = startDate.getFullYear().toString();
-  let endMonth;
-  let endYear;
-
-  if (endDate) {
-    if (typeof endDate === "string") {
-      endMonth = "";
-      endYear = endDate;
-    } else {
-      endMonth = endDate.toLocaleString("default", { month: "short" });
-      endYear = endDate.getFullYear().toString();
-    }
+function formatYearMonth(date: Date | string): string {
+  if (typeof date === "string") {
+    return date.replace("-", ".");
   }
 
-  return `${startMonth}${startYear} - ${endMonth}${endYear}`;
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  return `${year}.${month}`;
+}
+
+export function dateRange(startDate: Date | string, endDate?: Date | string): string {
+  const start = formatYearMonth(startDate);
+
+  if (!endDate) return start;
+  if (endDate === "Current") return `${start} - ${endDate}`;
+
+  return `${start} - ${formatYearMonth(endDate)}`;
 }

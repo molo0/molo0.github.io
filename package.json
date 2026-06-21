@@ -19,7 +19,9 @@
     "@astrojs/sitemap": "^3.2.1",
     "@astrojs/tailwind": "^5.1.3",
     "@fontsource/inter": "^5.0.17",
+    "@fontsource/jetbrains-mono": "^5.2.8",
     "@fontsource/lora": "^5.0.16",
+    "@fontsource/pretendard": "^5.2.5",
     "@tailwindcss/typography": "^0.5.10",
     "@typescript-eslint/eslint-plugin": "^7.3.1",
     "@typescript-eslint/parser": "^7.3.1",
@@ -29,6 +31,7 @@
     "eslint-plugin-astro": "^0.32.0",
     "eslint-plugin-jsx-a11y": "^6.8.0",
     "sharp": "^0.33.3",
+    "spoqa-han-sans": "^3.3.0",
     "tailwind-merge": "^2.2.2",
     "tailwindcss": "^3.4.1",
     "typescript": "^5.4.2"
